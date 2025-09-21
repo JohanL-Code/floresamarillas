@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌻</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffd93d 50%, #ffb300 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Partículas flotantes */
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Header */
+        .header {
+            margin: 40px 0;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #b8860b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .header p {
+            font-size: 1.4em;
+            color: #8b4513;
+            font-style: italic;
+        }
+
+        /* Girasol animado */
+        .sunflower {
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+            position: relative;
+            animation: grow 3s ease-out;
+        }
+
+        .sunflower-center {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #8b4513 30%, #654321 70%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+        .petal {
+            width: 60px;
+            height: 20px;
+            background: linear-gradient(45deg, #ffd700, #ffb300);
+            border-radius: 50px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: 30px 10px;
+        }
+
+        .petal:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translate(-50%, -50%) rotate(30deg); }
+        .petal:nth-child(3) { transform: translate(-50%, -50%) rotate(60deg); }
+        .petal:nth-child(4) { transform: translate(-50%, -50%) rotate(90deg); }
+        .petal:nth-child(5) { transform: translate(-50%, -50%) rotate(120deg); }
+        .petal:nth-child(6) { transform: translate(-50%, -50%) rotate(150deg); }
+        .petal:nth-child(7) { transform: translate(-50%, -50%) rotate(180deg); }
+        .petal:nth-child(8) { transform: translate(-50%, -50%) rotate(210deg); }
+        .petal:nth-child(9) { transform: translate(-50%, -50%) rotate(240deg); }
+        .petal:nth-child(10) { transform: translate(-50%, -50%) rotate(270deg); }
+        .petal:nth-child(11) { transform: translate(-50%, -50%) rotate(300deg); }
+        .petal:nth-child(12) { transform: translate(-50%, -50%) rotate(330deg); }
+
+        /* Mensaje principal */
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 2.5s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .message h2 {
+            color: #b8860b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .message p {
+            color: #654321;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Botón interactivo */
+        .heart-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .heart-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            color: #ff6b6b;
+            animation: floatHeart 4s ease-in-out;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes grow {
+            from { transform: scale(0) rotate(0deg); }
+            to { transform: scale(1) rotate(360deg); }
+        }
+
+        /* Mensaje flotante final */
+        .final-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 1001;
+            backdrop-filter: blur(15px);
+            border: 3px solid #ffd700;
+            max-width: 90%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .final-message.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+            animation: popIn 0.6s ease-out forwards;
+        }
+
+        .final-message h3 {
+            color: #b8860b;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .final-message p {
+            color: #654321;
+            font-size: 1.4em;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .final-message .close-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .final-message .close-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-180deg); }
+            50% { transform: translate(-50%, -50%) scale(1.1) rotate(-90deg); }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .header p { font-size: 1.1em; }
+            .message { padding: 20px; margin: 20px 10px; }
+            .message h2 { font-size: 2em; }
+            .message p { font-size: 1.1em; }
+            .sunflower { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas flotantes -->
+    <div id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Para ti, Patty 💛</h1>
+            <p>Como el sol que ilumina cada día</p>
+        </div>
+
+    <!-- Mensaje final flotante -->
+    <div class="overlay" id="overlay" onclick="closeFinalMessage()"></div>
+    <div class="final-message" id="finalMessage">
+        <h3>✨ Con cariño, de Johan ✨</h3>
+        <p>"Que esto te recuerde siempre lo especial que eres"</p>
+        <p style="margin-top: 15px; font-size: 1.1em;">💛 Eres la luz que ilumina mi día, no cambies por nada 💛</p>
+        <button class="close-btn" onclick="closeFinalMessage()">💫 Cerrar</button>
+    </div>
+
+        <!-- Girasol animado -->
+        <div class="sunflower">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="sunflower-center"></div>
+        </div>
+
+        <!-- Mensaje principal -->
+        <!-- <div class="message">
+            <h2>Para esa persona especial ✨</h2>
+            <p>
+                Las flores amarillas representan la alegría, la amistad sincera y los sentimientos puros.
+                Como un girasol que siempre busca la luz, quiero que sepas que eres esa luz que 
+                ilumina mis días más grises.
+            </p>
+            <p>
+                Cada pétalo de estas flores virtuales lleva consigo un deseo de felicidad para ti,
+                porque mereces todo lo hermoso que la vida puede ofrecer.
+            </p>
+           
+        </div>
+    </div> -->
+
+     <button class="heart-button" onclick="showFinalMessage()">
+                🌻 Haz clic aquí 🌻
+            </button>
+
+    <script>
+        // Crear partículas flotantes
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            const flowerEmojis = ['🌻', '🌼', '🌸', '💐', '🌺'];
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerHTML = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particles.appendChild(particle);
+            }
+        }
+
+        // Mostrar mensaje final flotante
+        function showFinalMessage() {
+            const overlay = document.getElementById('overlay');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            overlay.classList.add('show');
+            finalMessage.classList.add('show');
+            
+            // Crear corazones Y flores cuando aparece el mensaje
+            const hearts = ['💛', '🧡', '❤️', '💖', '💕'];
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+            
+            const flowerEmojis = ['🌻', '🌼', '🌸', '💐', '🌺', '🌷'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.style.position = 'fixed';
+                    flower.style.fontSize = '25px';
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.top = '-50px';
+                    flower.style.zIndex = '999';
+                    flower.style.pointerEvents = 'none';
+                    flower.innerHTML = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                    flower.style.animation = 'floatDown 4s ease-in-out forwards';
+                    
+                    document.body.appendChild(flower);
+                    
+                    setTimeout(() => {
+                        flower.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+
+        // Cerrar mensaje final
+        function closeFinalMessage() {
+            const overlay = document.getElementById('overlay');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            overlay.classList.remove('show');
+            finalMessage.classList.remove('show');
+        }
+
+        // Animación para flores que caen
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatDown {
+                0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        function createHearts() {
+            const colors = ['💛', '🧡', '❤️', '💖', '💕'];
+            
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 200);
+            }
+            
+            // Cambiar el texto del botón temporalmente
+            const button = document.querySelector('.heart-button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '✨ ¡Eres increíble! ✨';
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 3000);
+        }
+
+        // Animación del girasol que sigue el cursor
+        document.addEventListener('mousemove', (e) => {
+            const sunflower = document.querySelector('.sunflower');
+            const rect = sunflower.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            const angle = Math.atan2(mouseY - centerY, mouseX - centerX);
+            const rotation = angle * (180 / Math.PI);
+            
+            sunflower.style.transform = `rotate(${rotation + 90}deg)`;
+        });
+
+        // Inicializar la página
+        window.addEventListener('load', () => {
+            createParticles();
+            
+            // Efecto de escritura en el mensaje
+            setTimeout(() => {
+                const messages = document.querySelectorAll('.message p');
+                messages.forEach((msg, index) => {
+                    msg.style.opacity = '0';
+                    setTimeout(() => {
+                        msg.style.transition = 'opacity 1.5s ease-in-out';
+                        msg.style.opacity = '1';
+                    }, index * 800);
+                });
+            }, 1000);
+        });
+
+        // Crear más partículas cada 10 segundos
+        setInterval(createParticles, 10000);
+    </script>
+</body>
+</html> 
